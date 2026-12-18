@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noelia Olea Arjona — Artista 2D/3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sidebar: #ffffff;
+      --bg-hero: #f5f7fa;
+      --bg-icon: #eef1f5;
+      --text-main: #1e2d3b;
+      --text-muted: #7a8694;
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+
+    /* Cabecera móvil (oculta en escritorio) */
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid #eef1f5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-main);
+    }
+
+    /* Estructura principal */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Barra lateral */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      padding: 48px 32px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+    }
+
+    .brand {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      display: block;
+    }
+
+    .brand-subtitle {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .desktop-brand {
+      margin-bottom: 44px;
+    }
+
+    .nav-group {
+      margin-bottom: 44px;
+    }
+
+    .contact-section {
+      margin-bottom: 0;
+    }
+
+    .nav-group h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    /* Sección Perfil */
+    .role-title {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .role-location {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    /* Sección Contacto (píldoras verticales) */
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-links a {
+      background: var(--bg-icon);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-links a:hover {
+      background: #dde3ec;
+      transform: translateY(-1px);
+    }
+
+    /* Área de contenido */
+    .content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+    }
+
+    /* Hero / Ilustración a ancho completo */
+    .hero {
+      background: var(--bg-hero);
+      position: relative;
+      width: 100%;
+      height: 440px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-artwork {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      background: rgba(245, 247, 250, 0.85);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .scroll-hint:hover {
+      color: var(--text-main);
+      background: rgba(245, 247, 250, 1);
+    }
+
+    /* Título "Proyectos" (oculto en escritorio, visible en móvil) */
+    .projects-heading {
+      display: none;
+      font-family: 'Lora', serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+      text-align: left;
+      margin: 24px 0 10px;
+      padding-left: 16px;
+    }
+
+    /* Cuadrícula de proyectos (3 columnas x 2 filas) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 12px 0 0;
+      background: #ffffff;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-hero);
+      cursor: pointer;
+    }
+
+    .card img,
+    .card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover img,
+    .card:hover video {
+      transform: scale(1.03);
+    }
+
+    /* Etiqueta discreta (2 vistas / Vídeo) - oculta hasta hacer hover en PC */
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 32, 0.65);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover .card-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Icono sutil y más pequeño de play en vídeos */
+    .play-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(15, 23, 32, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .play-indicator::after {
+      content: '';
+      display: block;
+      margin-left: 2px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 5px 0 5px 8px;
+      border-color: transparent transparent transparent #ffffff;
+    }
+
+    .card:hover .play-indicator {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(15, 23, 32, 0.75);
+    }
+
+    /* Degradado inferior al pasar el ratón */
+    .card-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 48px 20px 20px;
+      background: linear-gradient(
+        to top,
+        rgba(15, 23, 32, 0.82) 0%,
+        rgba(15, 23, 32, 0.45) 55%,
+        rgba(15, 23, 32, 0) 100%
+      );
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover .card-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-title {
+      font-family: 'Lora', serif;
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .card-category {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Visor en pantalla completa (Lightbox) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 32, 0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-media-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content img,
+    .lightbox-content video {
+      max-width: 86vw;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      background: #000000;
+    }
+
+    /* Galería apilada vertical (solo para móvil) */
+    .lightbox-stack {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .lightbox-stack-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lightbox-stack-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Pestañas (Render final / Assets) */
+    .lightbox-tabs {
+      display: none;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-tabs.visible {
+      display: flex;
+    }
+
+    .lightbox-tab {
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lightbox-tab.active,
+    .lightbox-tab:hover {
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    /* Flechas de navegación */
+    .lightbox-arrow {
+      display: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      z-index: 1001;
+    }
+
+    .lightbox-arrow.visible {
+      display: flex;
+    }
+
+    .lightbox-arrow:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #ffffff;
+    }
+
+    .lightbox-title {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 2px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .lightbox-category {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1002;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* Pantallas medianas / Tablets */
+    @media (max-width: 1100px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Versión móvil: desplegable vertical a ancho completo desde arriba */
+    @media (max-width: 820px) {
+      .mobile-header {
+        display: flex;
+      }
+
+      .desktop-brand {
+        display: none;
+      }
+
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 79px;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: 100%;
+        padding: 0 24px;
+        max-height: 0;
+        overflow: hidden;
+        transform: none;
+        text-align: center;
+        border-bottom: 0 solid #eef1f5;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        transition: max-height 0.3s ease, padding 0.3s ease, border-bottom-width 0.3s ease;
+        z-index: 99;
+      }
+
+      .sidebar.open {
+        max-height: 360px;
+        padding: 24px 24px 28px;
+        border-bottom-width: 1px;
+      }
+
+      .nav-group {
+        margin-bottom: 20px;
+      }
+
+      .contact-section {
+        margin-bottom: 0;
+      }
+
+      .contact-links {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .content {
+        margin-left: 0;
+      }
+
+      .hero {
+        height: 220px;
+      }
+
+      .scroll-hint {
+        display: none;
+      }
+
+      .projects-heading {
+        display: block;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 0;
+      }
+
+      /* Etiquetas "2 vistas" / "Vídeo" siempre visibles en móvil */
+      .card-badge {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Desactiva el degradado negro y las letras al tocar en móvil */
+      .card-overlay {
+        display: none;
+      }
+
+      /* Evita el mini zoom y el destello táctil al pulsar en móvil */
+      .card:hover img,
+      .card:hover video {
+        transform: none;
+      }
+
+      .card:hover .play-indicator {
+        transform: translate(-50%, -50%);
+        background: rgba(15, 23, 32, 0.5);
+      }
+
+      .card {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Lightbox a ancho completo en móvil y scroll vertical para varias vistas */
+      .lightbox {
+        padding: 12px 0;
+        overflow-y: auto;
+        align-items: flex-start;
+      }
+
+      .lightbox-content {
+        width: 100%;
+        max-width: 100vw;
+        max-height: none;
+        margin: auto 0;
+        padding: 48px 0 24px;
+      }
+
+      .lightbox-content img,
+      .lightbox-content video {
+        width: 100%;
+        max-width: 100vw;
+        max-height: none;
+        border-radius: 0;
+      }
+
+      .lightbox-tabs.visible,
+      .lightbox-arrow.visible {
+        display: none;
+      }
+
+      .lightbox-stack.visible {
+        display: flex;
+      }
+
+      .lightbox-caption {
+        padding: 0 16px;
+      }
+
+      .lightbox-close {
+        position: fixed;
+        top: 12px;
+        right: 16px;
+      }
+
+      .lightbox-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior solo para móvil -->
+  <header class="mobile-header">
+    <div>
+      <a href="#" class="brand">NOELIA OLEA ARJONA</a>
+      <p class="brand-subtitle">Artista 2D/3D</p>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menú" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <!-- Barra lateral fija (desplegable superior en móvil) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="desktop-brand">
+        <a href="#" class="brand">NOELIA OLEA ARJONA</a>
+        <p class="brand-subtitle">Artista 2D/3D</p>
+      </div>
+
+      <div class="nav-group">
+        <h3>Perfil</h3>
+        <p class="role-title">Técnico de animaciones 3D, juegos y entornos interactivos.</p>
+        <p class="role-location">Málaga.</p>
+      </div>
+
+      <div class="nav-group contact-section">
+        <h3>Contacto</h3>
+        <div class="contact-links">
+          <a href="cv.pdf" target="_blank" aria-label="Currículum">Currículum</a>
+          <a href="mailto:noeliaolearj@gmail.com" aria-label="noeliaolearj@gmail.com">noeliaolearj@gmail.com</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="content">
+      <section class="hero">
+        <img
+          src="https://placehold.co/1600x700/f5f7fa/7a8694?text=Noelia+Olea+Arjona+%C2%B7+Ilustraci%C3%B3n+principal"
+          alt="Noelia Olea Arjona - Artista 2D/3D"
+          class="hero-artwork"
+        />
+        <a href="#work-grid" class="scroll-hint">Desliza para ver mi trabajo</a>
+      </section>
+
+      <h2 class="projects-heading">Proyectos</h2>
+
+      <section class="grid" id="work-grid">
+        <!-- 1. Robot 3D -->
+        <article class="card" onclick="openLightbox(this)">
+          <img src="img/robot.png" alt="Robot 3D" />
+          <div class="card-overlay">
+            <h4 class="card-title">ROBOT</h4>
+            <p class="card-category">Modelado 3D · Texturizado · Iluminación</p>
+          </div>
+        </article>
+
+        <!-- 2. El rincón de la bruja -->
+        <article
+          class="card"
+          onclick="openLightbox(this)"
+          data-images="img/habitacionmagica.png"
+          data-labels="Render, Assets"
+        >
+          <span class="card-badge">2 vistas</span>
+          <img src="img/habitacionmagica.png" alt="El rincón de la bruja" />
+          <div class="card-overlay">
+            <h4 class="card-title">HABITACIÓN MÁGICA</h4>
+            <p class="card-category">Modelado 3D · Escenario · Assets</p>
+          </div>
+        </article>
+
+        <!-- 3. RETRATO -->
+        <article class="card" onclick="openLightbox(this)">
+          <img src="https://placehold.co/800x600/e3dcf2/1e2d3b?text=Ilustraci%C3%B3n+Digital" alt="Ilustración digital" />
+          <div class="card-overlay">
+            <h4 class="card-title">RETRATO</h4>
+            <p class="card-category">Ilustración 2D · Digital</p>
+          </div>
+        </article>
+
+        <!-- 4. Navidad mágica (Vídeo) -->
+        <article
+          class="card"
+          onclick="openLightbox(this)"
+          data-video="img/navidadmagica.mp4"
+        >
+          <span class="card-badge">Vídeo</span>
+          <span class="play-indicator" aria-hidden="true"></span>
+          <video src="img/navidadmagica.mp4#t=30.8" preload="metadata" muted playsinline></video>
+          <div class="card-overlay">
+            <h4 class="card-title">MÁGICA NAVIDAD</h4>
+            <p class="card-category">Animación 3D · Modelado 3D · Texturizado · Iluminación · Rigging</p>
+          </div>
+        </article>
+
+        <!-- 5. Montaje rítmico (Vídeo) -->
+        <article
+          class="card"
+          onclick="openLightbox(this)"
+          data-video="img/ritmo.mp4"
+        >
+          <span class="card-badge">Vídeo</span>
+          <span class="play-indicator" aria-hidden="true"></span>
+          <video src="img/ritmo.mp4#t=24" preload="metadata" muted playsinline></video>
+          <div class="card-overlay">
+            <h4 class="card-title">MONTAJE RÍTMICO</h4>
+            <p class="card-category">Edición de vídeo · Adobe Premiere</p>
+          </div>
+        </article>
+
+        <!-- 6. Ilustración a Lápiz -->
+        <article class="card" onclick="openLightbox(this)">
+          <img src="https://placehold.co/800x600/eae6e1/1e2d3b?text=Ilustraci%C3%B3n+a+L%C3%A1piz" alt="Ilustración a lápiz" />
+          <div class="card-overlay">
+            <h4 class="card-title">Ilustración a Lápiz</h4>
+            <p class="card-category">Ilustración 2D · Lápiz y grafito</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Visor en pantalla completa (Lightbox) -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Cerrar" onclick="closeLightbox()">&times;</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Anterior" onclick="changeSlide(-1, event)">&#8249;</button>
+    <button class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Siguiente" onclick="changeSlide(1, event)">&#8250;</button>
+
+    <div class="lightbox-content">
+      <div class="lightbox-tabs" id="lightbox-tabs"></div>
+
+      <div class="lightbox-media-wrapper">
+        <img id="lightbox-img" src="" alt="" />
+        <video id="lightbox-video" controls playsinline style="display: none;"></video>
+      </div>
+
+      <div class="lightbox-stack" id="lightbox-stack"></div>
+
+      <div class="lightbox-caption">
+        <h4 class="lightbox-title" id="lightbox-title"></h4>
+        <p class="lightbox-category" id="lightbox-category"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+    const lightboxStack = document.getElementById('lightbox-stack');
+    const lightboxTabs = document.getElementById('lightbox-tabs');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCategory = document.getElementById('lightbox-category');
+
+    let currentImages = [];
+    let currentLabels = [];
+    let currentIndex = 0;
+
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const title = card.querySelector('.card-title');
+      const category = card.querySelector('.card-category');
+      const videoSrc = card.getAttribute('data-video');
+      const imagesAttr = card.getAttribute('data-images');
+      const labelsAttr = card.getAttribute('data-labels');
+      const isMobile = window.innerWidth <= 820;
+
+      lightboxTitle.textContent = title ? title.textContent : '';
+      lightboxCategory.textContent = category ? category.textContent : '';
+
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.style.display = 'none';
+      lightboxImg.style.display = 'none';
+      lightboxStack.innerHTML = '';
+      lightboxStack.classList.remove('visible');
+      lightboxTabs.innerHTML = '';
+      lightboxTabs.classList.remove('visible');
+      lightboxPrev.classList.remove('visible');
+      lightboxNext.classList.remove('visible');
+
+      if (videoSrc) {
+        lightboxVideo.src = videoSrc;
+        lightboxVideo.poster = img ? img.src : '';
+        lightboxVideo.style.display = 'block';
+      } else if (imagesAttr) {
+        currentImages = imagesAttr.split(',').map((s) => s.trim());
+        currentLabels = labelsAttr
+          ? labelsAttr.split(',').map((s) => s.trim())
+          : currentImages.map((_, i) => `Vista ${i + 1}`);
+        currentIndex = 0;
+
+        if (isMobile && currentImages.length > 1) {
+          renderStack();
+          lightboxStack.classList.add('visible');
+        } else {
+          renderTabs();
+          showSlide(0);
+          lightboxImg.style.display = 'block';
+
+          if (currentImages.length > 1) {
+            lightboxTabs.classList.add('visible');
+            lightboxPrev.classList.add('visible');
+            lightboxNext.classList.add('visible');
+          }
+        }
+      } else {
+        currentImages = [img.src];
+        currentLabels = [];
+        currentIndex = 0;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxImg.style.display = 'block';
+      }
+
+      lightbox.classList.add('open');
+      lightbox.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderStack() {
+      lightboxStack.innerHTML = '';
+      currentImages.forEach((src, index) => {
+        const item = document.createElement('div');
+        item.className = 'lightbox-stack-item';
+
+        if (currentLabels[index]) {
+          const label = document.createElement('span');
+          label.className = 'lightbox-stack-label';
+          label.textContent = currentLabels[index];
+          item.appendChild(label);
+        }
+
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = currentLabels[index] || `Vista ${index + 1}`;
+        item.appendChild(image);
+
+        lightboxStack.appendChild(item);
+      });
+    }
+
+    function renderTabs() {
+      lightboxTabs.innerHTML = '';
+      currentLabels.forEach((label, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'lightbox-tab' + (index === currentIndex ? ' active' : '');
+        btn.textContent = label;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          showSlide(index);
+        };
+        lightboxTabs.appendChild(btn);
+      });
+    }
+
+    function showSlide(index) {
+      currentIndex = (index + currentImages.length) % currentImages.length;
+      lightboxImg.src = currentImages[currentIndex];
+      const buttons = lightboxTabs.querySelectorAll('.lightbox-tab');
+      buttons.forEach((btn, i) => {
+        btn.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function changeSlide(direction, event) {
+      if (event) event.stopPropagation();
+      if (currentImages.length > 1) {
+        showSlide(currentIndex + direction);
+      }
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightboxVideo.pause();
+        lightboxVideo.currentTime = 0;
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight' && currentImages.length > 1) changeSlide(1);
+      if (e.key === 'ArrowLeft' && currentImages.length > 1) changeSlide(-1);
+    });
+  </script>
+</body>
+</html>

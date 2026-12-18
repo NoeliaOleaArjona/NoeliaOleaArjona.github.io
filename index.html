@@ -794,7 +794,7 @@
         >
           <span class="card-badge">Vídeo</span>
           <span class="play-indicator" aria-hidden="true"></span>
-          <video src="img/ritmo.mp4#t=24" preload="metadata" muted playsinline></video>
+          <video src="img/ritmo.mp4#t=1" preload="metadata" muted playsinline></video>
           <div class="card-overlay">
             <h4 class="card-title">MONTAJE RÍTMICO</h4>
             <p class="card-category">Edición de vídeo · Adobe Premiere</p>
@@ -881,6 +881,7 @@
       if (videoSrc) {
         lightboxVideo.src = videoSrc;
         lightboxVideo.poster = img ? img.src : '';
+        lightboxVideo.volume = videoSrc.includes('ritmo.mp4') ? 0.5 : 1;
         lightboxVideo.style.display = 'block';
       } else if (imagesAttr) {
         currentImages = imagesAttr.split(',').map((s) => s.trim());

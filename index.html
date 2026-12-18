@@ -214,7 +214,7 @@
       padding-left: 16px;
     }
 
-    /* Cuadrícula de proyectos (3 columnas x 2 filas) */
+    /* Cuadrícula de proyectos: 2x2 a la izquierda + retrato vertical en la 3.ª columna */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -229,6 +229,14 @@
       aspect-ratio: 16 / 9;
       background: var(--bg-hero);
       cursor: pointer;
+    }
+
+    /* Retrato vertical ocupando la columna 3 y las 2 filas en PC */
+    .card.card-portrait-tall {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      aspect-ratio: auto;
+      height: 100%;
     }
 
     .card img,
@@ -525,6 +533,12 @@
       .grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .card.card-portrait-tall {
+        grid-column: auto;
+        grid-row: auto;
+        aspect-ratio: 3 / 4;
+      }
     }
 
     /* Versión móvil: desplegable vertical a ancho completo desde arriba */
@@ -600,6 +614,12 @@
         grid-template-columns: 1fr;
         gap: 10px;
         padding: 0;
+      }
+
+      .card.card-portrait-tall {
+        grid-column: auto;
+        grid-row: auto;
+        aspect-ratio: 3 / 4;
       }
 
       /* Etiquetas "2 vistas" / "Vídeo" siempre visibles en móvil */
@@ -730,7 +750,7 @@
       <h2 class="projects-heading">Proyectos</h2>
 
       <section class="grid" id="work-grid">
-        <!-- 1. Robot 3D -->
+        <!-- 1. Robot 3D (Fila 1, Columna 1) -->
         <article class="card" onclick="openLightbox(this)">
           <img src="img/robot.png" alt="Robot 3D" />
           <div class="card-overlay">
@@ -739,7 +759,7 @@
           </div>
         </article>
 
-        <!-- 2. El rincón de la bruja -->
+        <!-- 2. El rincón de la bruja (Fila 1, Columna 2) -->
         <article
           class="card"
           onclick="openLightbox(this)"
@@ -754,24 +774,20 @@
           </div>
         </article>
 
-        <!-- 3. Ilustración Digital (Retrato) -->
+        <!-- 3. Ilustración Digital - Retrato vertical (Columna 3, ocupa las 2 filas) -->
         <article
-          class="card"
+          class="card card-portrait-tall"
           onclick="openLightbox(this)"
           data-images="img/retrato2.png"
         >
-          <img
-            src="img/retrato6.png"
-            alt="Ilustración digital"
-            style="object-position: center 57%;"
-          />
+          <img src="img/retrato2.png" alt="Ilustración digital" />
           <div class="card-overlay">
             <h4 class="card-title">Ilustración Digital</h4>
             <p class="card-category">Ilustración 2D · Digital</p>
           </div>
         </article>
 
-        <!-- 4. Navidad mágica (Vídeo) -->
+        <!-- 4. Navidad mágica - Vídeo (Fila 2, Columna 1) -->
         <article
           class="card"
           onclick="openLightbox(this)"
@@ -786,22 +802,7 @@
           </div>
         </article>
 
-        <!-- 5. Montaje rítmico (Vídeo) -->
-        <article
-          class="card"
-          onclick="openLightbox(this)"
-          data-video="img/ritmo.mp4"
-        >
-          <span class="card-badge">Vídeo</span>
-          <span class="play-indicator" aria-hidden="true"></span>
-          <video src="img/ritmo.mp4#t=24" preload="metadata" muted playsinline></video>
-          <div class="card-overlay">
-            <h4 class="card-title">MONTAJE RÍTMICO</h4>
-            <p class="card-category">Edición de vídeo · Adobe Premiere</p>
-          </div>
-        </article>
-
-        <!-- 6. Ilustración a Lápiz -->
+        <!-- 5. Ilustración a Lápiz (Fila 2, Columna 2) -->
         <article class="card" onclick="openLightbox(this)">
           <img src="https://placehold.co/800x600/eae6e1/1e2d3b?text=Ilustraci%C3%B3n+a+L%C3%A1piz" alt="Ilustración a lápiz" />
           <div class="card-overlay">
